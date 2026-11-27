@@ -1,0 +1,53 @@
+diff --git a/python/docs/conf.py b/python/docs/conf.py
+index 49c8a33c8..629ff9bee 100644
+--- a/python/docs/conf.py
++++ b/python/docs/conf.py
+@@ -13,13 +13,14 @@
+ # documentation root, use os.path.abspath to make it absolute, like shown here.
+ 
+ import os
+-import sys
+-sys.path.insert(0, os.path.abspath('../python'))
++
++# import sys
++# sys.path.insert(0, os.path.abspath('..'))
+ 
+ # -- Project information -----------------------------------------------------
+ 
+ project = 'Qpid Proton Python API'
+-copyright = '2019, Apache Qpid Contributors'
++copyright = '2026, Apache Qpid Contributors'
+ author = 'Apache Qpid Contributors'
+ 
+ # The short X.Y version
+@@ -196,4 +197,3 @@ epub_exclude_files = ['search.html']
+ 
+ 
+ # -- Extension configuration -------------------------------------------------
+-autodoc_mock_imports = ['cproton_ffi']
+diff --git a/python/proton/_delivery.py b/python/proton/_delivery.py
+index 4b588b2f9..5a4a25688 100644
+--- a/python/proton/_delivery.py
++++ b/python/proton/_delivery.py
+@@ -673,7 +673,7 @@ class Delivery(Wrapper):
+         :const:`REJECTED`, :const:`RELEASED`.
+ 
+         :param state: State of delivery, if omitted we assume the delivery state is already set
+-        by other means
++                      by other means
+         """
+         if state:
+             if isinstance(state, LocalDisposition):
+diff --git a/python/proton/_events.py b/python/proton/_events.py
+index bc12f0af6..056c6d73b 100644
+--- a/python/proton/_events.py
++++ b/python/proton/_events.py
+@@ -92,6 +92,7 @@ class EventType:
+     """
+     _lock = threading.Lock()
+     _extended = TypeExtender(10000)
++    #: :meta private:
+     TYPES = {}
+ 
+     def __init__(self, name: Optional[str] = None, number: Optional[int] = None, method: Optional[str] = None) -> None:
+-- 
